@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: red-comunitaria-salud
+    runtime: docker
+    plan: free
+    region: oregon
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
