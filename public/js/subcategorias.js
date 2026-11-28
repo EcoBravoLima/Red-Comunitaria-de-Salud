@@ -204,3 +204,26 @@ checkMayor.addEventListener("change", accionCambioSubcategoria);
 checkClinica.addEventListener("change", accionCambioSubcategoria);
 checkBrigada.addEventListener("change", accionCambioSubcategoria);
 checkEscuela.addEventListener("change", accionCambioSubcategoria);
+
+// --------------------------------------------------------------------------
+// 7. CONTROL DEL PANEL RETRÁCTIL EN DISPOSITIVOS MÓVILES
+// --------------------------------------------------------------------------
+let btnToggleFiltros = document.getElementById("btn-toggle-filtros");
+let contenedorSubcategorias = document.getElementById("contenedor-subcategorias");
+let textoToggleFiltros = document.getElementById("texto-toggle-filtros");
+let iconoToggleFiltros = document.getElementById("icono-toggle-filtros");
+
+if (btnToggleFiltros && contenedorSubcategorias) {
+    btnToggleFiltros.addEventListener("click", function() {
+        let estaOculto = contenedorSubcategorias.classList.contains("hidden");
+        if (estaOculto) {
+            contenedorSubcategorias.classList.remove("hidden");
+            if (textoToggleFiltros) textoToggleFiltros.textContent = "Ocultar";
+            if (iconoToggleFiltros) iconoToggleFiltros.classList.add("rotate-180");
+        } else {
+            contenedorSubcategorias.classList.add("hidden");
+            if (textoToggleFiltros) textoToggleFiltros.textContent = "Filtros";
+            if (iconoToggleFiltros) iconoToggleFiltros.classList.remove("rotate-180");
+        }
+    });
+}
