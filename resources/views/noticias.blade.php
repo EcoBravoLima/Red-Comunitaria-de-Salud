@@ -22,36 +22,37 @@
 <div class="bg-white border-b-2 border-slate-200 py-4 sm:py-6 shadow-sm sticky top-20 z-40 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 sm:space-y-4">
         
-        <!-- Fila Superior: Título, Botón Desplegable en Móviles y Checkbox "Ver Todos" -->
+        <!-- Fila Superior: Título, Botón Retráctil y Checkbox "Ver Todos" -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <div class="flex items-center justify-between w-full sm:w-auto gap-3">
-                <div class="flex items-center gap-2">
-                    <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-base shrink-0">
-                        <i class="fa-solid fa-sliders"></i>
-                    </span>
-                    <div>
-                        <h2 class="text-sm sm:text-base font-black text-slate-900 leading-tight">Filtro Avanzado por Subcategorías</h2>
-                        <p class="text-xs text-slate-500 font-medium hidden sm:block">Inclusión dentro de la misma categoría (OR) • Exclusión entre categorías diferentes (AND)</p>
-                    </div>
+            <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center text-base shrink-0">
+                    <i class="fa-solid fa-sliders"></i>
+                </span>
+                <div>
+                    <h2 class="text-sm sm:text-base font-black text-slate-900 leading-tight">Filtro Avanzado por Subcategorías</h2>
+                    <p class="text-xs text-slate-500 font-medium hidden sm:block">Inclusión dentro de la misma categoría (OR) • Exclusión entre categorías diferentes (AND)</p>
                 </div>
-
-                <!-- Botón para retraer / expandir en versión móvil -->
-                <button type="button" id="btn-toggle-filtros" class="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold transition select-none">
-                    <i class="fa-solid fa-filter text-[11px] text-brand-600"></i>
-                    <span id="texto-toggle-filtros">Filtros</span>
-                    <i id="icono-toggle-filtros" class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200"></i>
-                </button>
             </div>
 
-            <!-- Checkbox General para Ver Todos -->
-            <label for="check-todos" class="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-brand-50 hover:bg-brand-100 rounded-xl border border-brand-200 cursor-pointer transition select-none text-xs sm:text-sm">
-                <input type="checkbox" id="check-todos" checked class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500 cursor-pointer">
-                <span class="font-black text-brand-700">Ver Todos los Artículos</span>
-            </label>
+            <!-- Acciones: Botón Retraer/Desplegar y Checkbox "Ver Todos" -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <!-- Botón para retraer / desplegar los filtros en cualquier dispositivo -->
+                <button type="button" id="btn-toggle-filtros" class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-100 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-300 text-slate-700 border border-slate-200 rounded-xl text-xs sm:text-sm font-bold transition select-none shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-sliders text-brand-600"></i>
+                    <span id="texto-toggle-filtros">Mostrar Filtros</span>
+                    <i id="icono-toggle-filtros" class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
+                </button>
+
+                <!-- Checkbox General para Ver Todos -->
+                <label for="check-todos" class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 bg-brand-50 hover:bg-brand-100 rounded-xl border border-brand-200 cursor-pointer transition select-none text-xs sm:text-sm">
+                    <input type="checkbox" id="check-todos" checked class="w-4 h-4 text-brand-600 rounded focus:ring-brand-500 cursor-pointer">
+                    <span class="font-black text-brand-700">Ver Todos</span>
+                </label>
+            </div>
         </div>
 
-        <!-- Fila de Grupos: 3 Categorías con 3 Subcategorías cada una (Retráctil en móviles) -->
-        <div id="contenedor-subcategorias" class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <!-- Fila de Grupos: 3 Categorías con 3 Subcategorías cada una (Retráctil) -->
+        <div id="contenedor-subcategorias" class="hidden grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm pt-1">
             
             <!-- DIVISIÓN 1: Tipo de Atención / Especialidad -->
             <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">

@@ -206,7 +206,7 @@ checkBrigada.addEventListener("change", accionCambioSubcategoria);
 checkEscuela.addEventListener("change", accionCambioSubcategoria);
 
 // --------------------------------------------------------------------------
-// 7. CONTROL DEL PANEL RETRÁCTIL EN DISPOSITIVOS MÓVILES
+// 7. CONTROL DEL PANEL RETRÁCTIL (MÓVILES Y ESCRITORIO)
 // --------------------------------------------------------------------------
 let btnToggleFiltros = document.getElementById("btn-toggle-filtros");
 let contenedorSubcategorias = document.getElementById("contenedor-subcategorias");
@@ -218,11 +218,13 @@ if (btnToggleFiltros && contenedorSubcategorias) {
         let estaOculto = contenedorSubcategorias.classList.contains("hidden");
         if (estaOculto) {
             contenedorSubcategorias.classList.remove("hidden");
-            if (textoToggleFiltros) textoToggleFiltros.textContent = "Ocultar";
+            contenedorSubcategorias.classList.add("grid");
+            if (textoToggleFiltros) textoToggleFiltros.textContent = "Ocultar Filtros";
             if (iconoToggleFiltros) iconoToggleFiltros.classList.add("rotate-180");
         } else {
             contenedorSubcategorias.classList.add("hidden");
-            if (textoToggleFiltros) textoToggleFiltros.textContent = "Filtros";
+            contenedorSubcategorias.classList.remove("grid");
+            if (textoToggleFiltros) textoToggleFiltros.textContent = "Mostrar Filtros";
             if (iconoToggleFiltros) iconoToggleFiltros.classList.remove("rotate-180");
         }
     });
