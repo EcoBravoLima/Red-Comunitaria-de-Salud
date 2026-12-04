@@ -2,14 +2,15 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () { return view('index'); });
-Route::get('/directorio', function () { return view('directorio'); });
-Route::get('/guia-paciente', function () { return view('guia-paciente'); });
-Route::get('/horarios', function () { return view('guia-paciente'); });
-Route::get('/citas', function () { return view('citas'); });
-Route::get('/servicios', function () { return view('servicios'); });
-Route::get('/noticias', function () { return view('noticias'); });
-Route::get('/preguntas', function () { return view('preguntas'); });
-Route::get('/directorio-medico', function () { return view('directorio-medico'); });
-Route::get('/nosotros', function () { return view('nosotros'); });
-Route::get('/contacto', function () { return view('contacto'); });
+Route::get('/', function () { return view('pages.inicio'); });
+Route::get('/inicio', function () { return view('pages.inicio'); });
+Route::get('/directorio', function () { return view('pages.directorio'); });
+Route::get('/guia-paciente', function () { return view('pages.guia-paciente'); });
+Route::get('/horarios', function () { return view('pages.guia-paciente'); });
+Route::get('/citas', function () { return view('pages.citas'); });
+Route::get('/servicios', function () { return view('pages.servicios'); });
+Route::get('/noticias', function () { return view('pages.noticias'); });
+Route::get('/preguntas', function () { return view('pages.preguntas'); });
+Route::get('/directorio-medico', function () { return view('pages.directorio-medico'); });
+Route::get('/nosotros', function () { return view('pages.nosotros'); });
+Route::get('/contacto', function () { return view('pages.contacto'); });

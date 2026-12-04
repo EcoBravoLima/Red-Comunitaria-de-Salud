@@ -16,26 +16,36 @@
     </div>
 </div>
 
-<!-- BARRA DE FILTRADO POR CATEGORÍA DE SERVICIOS -->
+<!-- BARRA DE FILTRADO POR CATEGORÍA Y BÚSQUEDA DE SERVICIOS -->
 <div class="bg-white border-b-2 border-slate-200 py-4 shadow-sm sticky top-20 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-            <span class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-filter text-brand-600"></i> Filtrar Servicio:</span>
-            <button onclick="filterServices('')" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-brand-600 text-white rounded-full">Todos (8)</button>
-            <button onclick="filterServices('basica')" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full">Consulta Básica</button>
-            <button onclick="filterServices('infantil')" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full">Infantil</button>
-            <button onclick="filterServices('materna')" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full">Salud Materna</button>
-            <button onclick="filterServices('laboratorio')" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full">Laboratorio</button>
-            <button onclick="filterServices('mental')" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full">Salud Mental</button>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-filter text-brand-600"></i> Filtrar Servicio:</span>
+                <button type="button" onclick="filterServices('', this)" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-brand-600 text-white rounded-full transition">Todos (8)</button>
+                <button type="button" onclick="filterServices('basica', this)" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition">Consulta Básica</button>
+                <button type="button" onclick="filterServices('infantil', this)" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition">Infantil</button>
+                <button type="button" onclick="filterServices('materna', this)" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition">Salud Materna</button>
+                <button type="button" onclick="filterServices('laboratorio', this)" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition">Laboratorio</button>
+                <button type="button" onclick="filterServices('mental', this)" class="service-pill px-3.5 py-1 text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-full transition">Salud Mental</button>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
+                <i class="fa-solid fa-circle-check text-xs mr-1"></i> Catálogo 100% Gratuito
+            </div>
         </div>
-        <div class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">
-            <i class="fa-solid fa-circle-check text-xs mr-1"></i> Catálogo 100% Gratuito
+        <div class="relative max-w-md">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+            <input type="text" id="service-search" placeholder="Buscar servicio por palabra clave (ej. dental, glucosa, vacunas)..." class="w-full pl-10 pr-4 py-2 text-sm rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
         </div>
     </div>
 </div>
 
 <!-- Grid de Especialidades con Letras Grandes y Legibles -->
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+    <div id="services-empty" class="hidden bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl p-6 text-center mb-6">
+        <p class="font-bold text-sm">No se encontraron servicios que coincidan con tu búsqueda.</p>
+    </div>
     
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="services-container">
         
@@ -219,27 +229,55 @@
 
 </div>
 
-<!-- SCRIPT DE FILTRADO DE SERVICIOS -->
+<!-- SCRIPT DE FILTRADO Y BÚSQUEDA DE SERVICIOS -->
 <script>
-    function filterServices(category) {
+    let activeServiceCategory = '';
+
+    function applyServiceFilters() {
         const cards = document.querySelectorAll('.service-card');
+        const searchInput = document.getElementById('service-search');
+        const emptyBanner = document.getElementById('services-empty');
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            const matchesCategory = !activeServiceCategory || cat === activeServiceCategory;
+            const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+
+            if (matchesCategory && matchesQuery) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        if (emptyBanner) {
+            emptyBanner.classList.toggle('hidden', visibleCount > 0);
+        }
+    }
+
+    function filterServices(category, btnElement) {
+        activeServiceCategory = category;
         const pills = document.querySelectorAll('.service-pill');
 
         pills.forEach(p => {
             p.classList.remove('bg-brand-600', 'text-white');
             p.classList.add('bg-slate-100', 'text-slate-800');
         });
-        event.target.classList.add('bg-brand-600', 'text-white');
-        event.target.classList.remove('bg-slate-100', 'text-slate-800');
 
-        cards.forEach(card => {
-            const cat = card.getAttribute('data-category');
-            if (!category || cat === category) {
-                card.classList.remove('hidden');
-            } else {
-                card.classList.add('hidden');
-            }
-        });
+        if (btnElement) {
+            btnElement.classList.add('bg-brand-600', 'text-white');
+            btnElement.classList.remove('bg-slate-100', 'text-slate-800');
+        }
+
+        applyServiceFilters();
+    }
+
+    const serviceSearchInput = document.getElementById('service-search');
+    if (serviceSearchInput) {
+        serviceSearchInput.addEventListener('input', applyServiceFilters);
     }
 </script>
 @endsection

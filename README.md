@@ -19,7 +19,7 @@ El portal centraliza la información institucional de 8 unidades médicas y hosp
 
 ---
 
-## 📚 Bitácora Cronológica de Actividades (Actividad 1 a Actividad 13)
+## 📚 Bitácora Cronológica de Actividades (Actividad 1 a Actividad 17 + Fase 2)
 
 A continuación se detalla la evolución pedagógica y técnica del proyecto a lo largo del curso:
 
@@ -39,6 +39,9 @@ A continuación se detalla la evolución pedagógica y técnica del proyecto a l
 | **Act. 12** | **JavaScript Básico: Acordeón Interactivo (FAQ)** | Implementación de interacción con JavaScript nativo en `preguntas.blade.php` y `public/js/preguntas.js`: acordeón de preguntas frecuentes utilizando enlace de elementos por `getElementById`, asignación de eventos con `addEventListener` y alternancia de visibilidad mediante `classList.toggle("hidden")`. |
 | **Act. 13** | **JavaScript: Filtrado por Categorías** | Implementación de un catálogo dinámico en `noticias.blade.php` con 20 comunicados oficiales (5 por categoría). Filtrado en cliente con `public/js/categorias.js` empleando `getElementById`, `getElementsByClassName`, manipulación de `classList.add/remove`, validación con atributos `data-categoria` y funciones explícitas sin base de datos. |
 | **Act. 14** | **JavaScript: Subcategorías con Checkboxes** | Filtrado avanzado con 3 categorías principales y 3 subcategorías cada una mediante checkboxes. Implementa reglas de **inclusión (OR)** dentro de la misma categoría y **exclusión (AND)** entre categorías diferentes utilizando `getElementById`, `getElementsByClassName`, `classList.add/remove` y `addEventListener`. |
+| **Act. 15** | **JavaScript: Buscador de Productos por Nombre** | Buscador interactivo en tiempo real (`public/js/buscador.js`) con contador de resultados, sugerencias rápidas y filtrado por palabras clave coordinado con los checkboxes de subcategorías en un catálogo ampliado a 40 productos con imágenes únicas. |
+| **Act. 16 y 17** | **Eventos del Mouse y Efectos/Transiciones JS** | Interacción dinámica con eventos `mouseover` y `mouseout`, transiciones suaves en botones, tarjetas, imágenes y barra de búsqueda mediante `public/js/efectos.js` y `public/css/transiciones.css`. |
+| **Fase 2** | **Integración Modular en Laravel y Despliegue** | Refactorización de vistas en `resources/views/components/` (`header`, `navbar`, `footer`) y `resources/views/pages/` (10 páginas operativas), buscador en `servicios.blade.php`, pruebas automatizadas y despliegue Docker en Render. |
 
 ---
 
@@ -138,30 +141,39 @@ Red-Comunitaria-de-Salud/
 │   └── Http/Controllers/
 ├── public/
 │   ├── css/
-│   │   └── estilos.css
+│   │   ├── estilos.css          # Estilos estructurales base (wireframe inicial)
+│   │   └── transiciones.css     # Animaciones ligeras y transiciones suaves
 │   ├── img/
 │   │   ├── clinicas/            # 8 fotografías de unidades médicas
 │   │   ├── doctores/            # 12 fotografías de especialistas
 │   │   ├── general/             # Hero y banner de equipo
-│   │   └── noticias/            # 20 fotografías temáticas de la Actividad 13
+│   │   └── noticias/            # 40 fotografías temáticas únicas del catálogo
 │   └── js/
 │       ├── preguntas.js         # Lógica de la Actividad 12 (Acordeón FAQ)
 │       ├── categorias.js        # Lógica de la Actividad 13 (Filtrado de Catálogo)
+│       ├── subcategorias.js     # Lógica de la Actividad 14 (Checkboxes de Subcategorías)
+│       ├── buscador.js          # Lógica de la Actividad 15 (Buscador por Palabras Clave)
+│       ├── efectos.js           # Lógica de la Actividad 17 (Efectos y Transiciones JS)
 │       └── noticias.js          # Espejo sincronizado de categorias.js
 ├── resources/
 │   └── views/
 │       ├── layouts/
-│       │   └── app.blade.php    # Plantilla maestra y navegación global
-│       ├── index.blade.php      # Act. 6 - Página de inicio
-│       ├── directorio.blade.php # Act. 8 - Directorio de hospitales y clínicas
-│       ├── servicios.blade.php  # Act. 7 - Catálogo de servicios médicos
-│       ├── directorio-medico.blade.php # Act. 9 - Directorio de 12 doctores
-│       ├── guia-paciente.blade.php     # Act. 11 - Horarios y guía del paciente
-│       ├── citas.blade.php      # Act. 10 - Sistema de agendamiento de citas
-│       ├── contacto.blade.php   # Act. 10 - Buzón ciudadano y contacto
-│       ├── nosotros.blade.php   # Act. 11 - Misión, visión e identidad
-│       ├── preguntas.blade.php  # Act. 12 - Centro de Ayuda interactivo (FAQ)
-│       └── noticias.blade.php   # Act. 13 - Catálogo interactivo de comunicados
+│       │   └── app.blade.php    # Plantilla maestra Blade
+│       ├── components/
+│       │   ├── header.blade.php # Barra institucional, logo y botón CTA
+│       │   ├── navbar.blade.php # Menú de navegación principal
+│       │   └── footer.blade.php # Pie de página institucional y enlaces legales
+│       └── pages/
+│           ├── inicio.blade.php          # Act. 6 - Página de inicio
+│           ├── directorio.blade.php      # Act. 8 - Directorio de hospitales y clínicas
+│           ├── servicios.blade.php       # Act. 7 - Catálogo de servicios médicos + buscador
+│           ├── directorio-medico.blade.php # Act. 9 - Directorio de 12 doctores
+│           ├── guia-paciente.blade.php   # Act. 11 - Horarios y guía del paciente
+│           ├── citas.blade.php           # Act. 10 - Sistema de agendamiento de citas
+│           ├── contacto.blade.php        # Act. 10 - Buzón ciudadano y contacto
+│           ├── nosotros.blade.php        # Act. 11 - Misión, visión e identidad
+│           ├── preguntas.blade.php       # Act. 12 - Centro de Ayuda interactivo (FAQ)
+│           └── noticias.blade.php        # Act. 14-17 - Catálogo con filtros, buscador y efectos
 ├── routes/
 │   └── web.php                  # Enrutador HTTP de vistas Laravel
 ├── iniciar_servidor.bat         # Script de arranque rápido en Windows
